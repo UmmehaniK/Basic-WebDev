@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        *
+        {
+            margin: 0;
+            padding: 0;
+        }
+
+
+        #main
+        {
+            display: flex;
+        }
+
+        #aadi
+        {
+            border: 2px solid black;
+        }
+
+        .khanu
+        {
+            height: 50px;
+            width: 50px;
+            border: 2px solid gray;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div class="aadi" id="r1">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+        <div class="aadi" id="r2">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+        <div class="aadi" id="r3">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+        <div class="aadi" id="r4">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+        <div class="aadi" id="r5">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+        <div class="aadi" id="r6">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+        <div class="aadi" id="r7">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+        <div class="aadi" id="r8">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+        <div class="aadi" id="r9">
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+            <div class="khanu"></div>
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+
+        
+        // for(i=1;i<=9;i++)
+        //     {   
+        //         var num = Math.floor(Math.random()*9)+1;
+        //         console.log(num);
+        //     };
+
+
+
+        let boxs=document.querySelectorAll(".khanu");
+        
+        boxs.forEach((box) => {
+            box.addEventListener("click", () => {
+                box.innerText=("*");
+            })
+        }
+
+        )
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+</html>

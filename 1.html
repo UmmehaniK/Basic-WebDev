@@ -1,0 +1,52 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+		</TITLE>
+		<STYLE>
+			input
+				{
+					background-color:pink;
+					color:red;
+					height:50px;
+					font-size:50px;
+					display:flex;
+					justify-content:center;
+					aling-items:center;
+				}
+			button
+				{
+					background-color:pink;
+					color:red;
+					height:60px;
+					font-size:50px;
+					display:flex;
+					justify-content:center;
+					aling-items:center;
+					border-radius:10px;
+				}
+			label
+				{
+					background-color:pink;
+					color:red;
+					height:60px;
+					font-size:50px;
+					display:flex;
+					justify-content:center;
+					aling-items:center;
+					border-radius:10px;
+				}
+		</STYLE>
+	</HEAD>
+	<BODY><center>
+		<input id="num" placeholder="Enter Your Number"></input>
+		<button onclick=fun();>Enter</button>
+		<label id="ans">Ans</label>
+		<SCRIPT>
+			function fun()
+				{	
+					let nu=document.getElementById("num").value;
+					document.getElementById("ans").innerHTML= nu*nu;
+				}
+		</SCRIPT>
+	</CENTER></BODY>
+</HTML>

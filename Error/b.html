@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        #main{
+            height: 607px;
+            width: 607px;
+            border: 5px solid black;
+            display: flex;
+        }
+
+        .khanu{
+            height: 200px;
+            width: 200px;
+            border: 2px solid black;
+            font-size: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="main">
+        <div class="line" id="peli">
+            <div class="khanu" class="l1" class="r1" id="b1"></div>
+            <div class="khanu" class="l2" class="r1" id="b2"></div>
+            <div class="khanu" class="l3" class="r1" id="b3"></div>
+        </div>
+        <div class="line" id="biji">
+            <div class="khanu" class="l1" class="r2" id="b4"></div>
+            <div class="khanu" class="l2" class="r2" id="b5"></div>
+            <div class="khanu" class="l3" class="r2" id="b6"></div>
+        </div>
+        <div class="line" id="triji">
+            <div class="khanu" class="l1" class="r3" id="b7"></div>
+            <div class="khanu" class="l2" class="r3" id="b8"></div>
+            <div class="khanu" class="l3" class="r3" id="b9"></div>
+        </div>
+    </div>
+
+
+
+    <script>
+
+        var cnt=2
+s=document.querySelectorAll(".khanu");
+        b(box => { 
+
+            if (cnt%2!=0){
+                boxtener("click",()=>{
+                box.innerText="+";
+            ");
+                console.log(cnt);
+                cnt=cnt+1;
+                
+                } );         
+            };
+
+            if(cnt%2==0) {
+        ntListener("click",()=>{
+                box.innerText="o";
+                console.log("odd");
+                console.log(cnt);
+                cnt=cnt+1;
+                } );        
+            };  
+        });
+
+    </script>
+</body>
+</html>

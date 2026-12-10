@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        #main{        
+            font-size: 75px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .symbole{
+            height: 75px;
+            width: 75px;
+            border: 2px solid black;
+            
+        }
+
+        .name{
+            height: 50px;
+            width: 150px;
+            border-radius: 15px;
+            font-size: 30px;
+        }
+
+        .lihgt{
+            height: 75px;
+            width: 75px;
+            border-radius: 50%;
+            border: 2px solid black;
+        }
+
+        .mark{
+            height: 75px;
+            width: 100px;
+            border: 2px solid black;
+        }
+
+        .box{
+            height: 100px;
+            width: 700px;
+            border: 2px solid black;
+            display: flex;
+            margin: 20px;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .btn{
+            height: 75px;
+            width: 200px;
+            border-radius: 20px;
+            font-size: 60px;
+        }
+
+        #btns{
+            height: 75px;
+            width: 700px;
+            justify-content: space-around;
+        }
+
+        img{
+            height: 75px;
+            width: 75px;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div id="main">
+        <div id="first" class="box">
+            <div id="fs" class="symbole">
+                <img src="C:\Users\L\Desktop\Temp\logo\download.png">
+            </div>
+            <button id="fn" class="name" onclick="pelo();">BJP</button>
+            <div id="fl" class="lihgt"></div>
+            <div id="fm" class="mark"></div>
+        </div>
+        <div id="second" class="box">
+            <div id="ss" class="symbole">
+                <img src="C:\Users\L\Desktop\Temp\logo\download (1).png">
+            </div>
+            <button id="sn" class="name" onclick="bijo();">Congress</button>
+            <div id="sl" class="lihgt"></div>
+            <div id="sm" class="mark"></div>
+        </div>
+        <div id="third" class="box">
+            <div id="ts" class="symbole">
+                <img src="C:\Users\L\Desktop\Temp\logo\download.jpg">
+            </div>
+            <button id="tn" class="name" onclick="trijo();">AAP</button>
+            <div id="tl" class="lihgt"></div>
+            <div id="tm" class="mark"></div>
+        </div>
+        <div id="four" class="box">
+            <div id="fos" class="symbole">
+                <img src="C:\Users\L\Desktop\Temp\logo\download (1).jpg">
+            </div>
+            <button id="fon" class="name" onclick="chotho();">MIM</button>
+            <div id="fol" class="lihgt"></div>
+            <div id="fom" class="mark"></div>
+        </div>
+        <div id="five" class="box">
+            <div id="fis" class="symbole">
+                <img src="C:\Users\L\Desktop\Temp\logo\download (2).png">
+            </div>
+            <button id="fin" class="name" onclick="pachmu();">NOTA</button>
+            <div id="fil" class="lihgt"></div>
+            <div id="fim" class="mark"></div>
+        </div>
+        <div id="btns">
+            <button id="re" class="btn" onclick="rst();">Reset</button>
+            <button id="total" class="btn" onclick="total();">Total</button>    
+        </div>
+
+        
+    </div>
+    
+    
+    <script>
+
+        m1=0;
+        m2=0;
+        m3=0;
+        m4=0;
+        m5=0;
+
+        function pelo(){
+            document.querySelector("#fl").style.backgroundColor="blue";
+            m1=m1+1;
+        }
+
+        function bijo(){
+            document.querySelector("#sl").style.backgroundColor="blue";
+            m1=m1+1;
+        }
+
+        function trijo(){
+            document.querySelector("#tl").style.backgroundColor="blue";
+            m1=m1+1;
+        }
+
+        function chotho(){
+            document.querySelector("#fol").style.backgroundColor="blue";
+            m1=m1+1;
+        }
+
+        function pachmu(){
+            document.querySelector("#fil").style.backgroundColor="blue";
+            m1=m1+1;
+        }
+
+        function rst(){
+            document.querySelector("#fl").style.backgroundColor="white";
+            document.querySelector("#sl").style.backgroundColor="white";
+            document.querySelector("#tl").style.backgroundColor="white";
+            document.querySelector("#fol").style.backgroundColor="white";
+            document.querySelector("#fil").style.backgroundColor="white";
+        }
+
+        function total(){
+            document.querySelector("#fm").innerText=m1;
+            document.querySelector("#sm").innerText=m2;
+            document.querySelector("#tm").innerText=m3;
+            document.querySelector("#fom").innerText=m4;
+            document.querySelector("#fim").innerText=m5;
+        }
+
+
+    </script>
+
+
+</body>
+</html>

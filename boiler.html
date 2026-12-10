@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container {
+            height: 300px;
+            width: 350px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            height: 100px;
+            width: 100px;
+            font-size: 50px;
+        }
+
+        #p {
+            font-size: 35px;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container">
+        <button class="box" id="b1"></button>
+        <button class="box" id="b2"></button>
+        <button class="box" id="b3"></button>
+        <button class="box" id="b4"></button>
+        <button class="box" id="b5"></button>
+        <button class="box" id="b6"></button>
+        <button class="box" id="b7"></button>
+        <button class="box" id="b8"></button>
+        <button class="box" id="b9"></button>
+    </div>
+    <p id="p">Result</p>
+    <script>
+
+        let boxs = document.querySelectorAll(".box");
+        boxs.forEach(box => {
+            let boxval = "khali";
+            box.addEventListener("click", () => { fun(box, boxval); });
+        });
+        let zero = true;
+
+        function fun(box, boxval) {
+            let win = box.getAttribute("id");
+            console.log(win);
+            console.log(boxval);
+            if (zero) {
+                box.innerText = "O";
+                zero = false;
+                boxval = "mindo";
+            }
+            else {
+                box.innerText = "X";
+                zero = true;
+                boxval = "chokdi";
+            }
+            box.disabled = true;
+            console.log(boxval);
+            let b1 = document.querySelector("#b1").innerText;
+            let b2 = document.querySelector("#b2").innerText;
+            let b3 = document.querySelector("#b3").innerText;
+            let b4 = document.querySelector("#b4").innerText;
+            let b5 = document.querySelector("#b5").innerText;
+            let b6 = document.querySelector("#b6").innerText;
+            let b7 = document.querySelector("#b7").innerText;
+            let b8 = document.querySelector("#b8").innerText;
+            let b9 = document.querySelector("#b9").innerText;
+
+            if (b1 != "" && b2 != "" && b3 != "") {
+                if (b1 == b2 && b2 == b3) {
+                    console.log("Winner is " + b1);
+                    document.querySelector("#p").innerText = "Winner is " + b1;
+                    boxs.forEach(box => {
+                        box.disabled = true;
+                    });
+                }
+            }
+            if (b4 != "" && b5 != "" && b6 != "") {
+                if (b4 == b5 && b5 == b6) {
+                    console.log("Winner is " + b4);
+                    document.querySelector("#p").innerText = "Winner is " + b4;
+                    boxs.forEach(box => {
+                        box.disabled = true;
+                    });
+
+                }
+            }
+            if (b7 != "" && b8 != "" && b9 != "") {
+                if (b7 == b8 && b8 == b9) {
+                    console.log("Winner is " + b7);
+                    document.querySelector("#p").innerText = "Winner is " + b7;
+                    boxs.forEach(box => {
+                        box.disabled = true;
+                    });
+
+                }
+            }
+            if (b1 != "" && b4 != "" && b7 != "") {
+                if (b1 == b4 && b4 == b7) {
+                    console.log("Winner is " + b1);
+                    document.querySelector("#p").innerText = "Winner is " + b1;
+                    boxs.forEach(box => {
+                        box.disabled = true;
+                    });
+
+                }
+            }
+            if (b2 != "" && b5 != "" && b8 != "") {
+                if (b2 == b5 && b5 == b8) {
+                    console.log("Winner is " + b2);
+                    document.querySelector("#p").innerText = "Winner is " + b2;
+                    boxs.forEach(box => {
+                        box.disabled = true;
+                    });
+
+                }
+            }
+            if (b3 != "" && b6 != "" && b9 != "") {
+                if (b3 == b6 && b6 == b9) {
+                    console.log("Winner is " + b3);
+                    document.querySelector("#p").innerText = "Winner is " + b3;
+                    boxs.forEach(box => {
+                        box.disabled = true;
+                    });
+
+                }
+            }
+            if (b1 != "" && b5 != "" && b9 != "") {
+                if (b1 == b5 && b5 == b9) {
+                    console.log("Winner is " + b1);
+                    document.querySelector("#p").innerText = "Winner is " + b1;
+                    boxs.forEach(box => {
+                        box.disabled = true;
+                    });
+
+                }
+            }
+            if (b3 != "" && b5 != "" && b7 != "") {
+                if (b3 == b5 && b5 == b7) {
+                    console.log("Winner is " + b3);
+                    document.querySelector("#p").innerText = "Winner is " + b3;
+                    boxs.forEach(box => {
+                        box.disabled = true;
+                    });
+
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

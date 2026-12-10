@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            background-color: white;
+        }
+        #boxs
+        {
+            display: flex;
+            height: auto;
+            width: 700px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+        }
+        img
+        {
+            border-radius: 50%;
+            height: 200px;
+            width: 200px;
+        }
+        .box:hover
+        { 
+            border: 5px solid black;
+        }
+        header
+        {
+            height: 100px;
+            width: 820px;
+            font-size: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid black;
+            background: linear-gradient(to top left , rgb(234, 65, 94) , purple, rgb(61, 43, 226), rgb(23, 231, 235), rgb(138, 239, 23));
+            color: black;
+            border-radius: 20px;
+            margin: 30px;
+        }
+        #move
+        {
+            height: 200px;
+            width: 500px;
+            margin-top: 20px;
+            justify-content: space-between;
+            display: flex;
+        }
+        #ym
+        {
+            height: 200px;
+            width: 200px;
+            border: 5px solid black;
+            object-fit: fill;
+        }
+        #cm
+        {
+            height: 200px;
+            width: 200px;
+            border: 5px solid black;
+            object-fit: fill;
+        }
+        #chal
+        {
+            height: 50px;
+            width: 500px;
+            margin-top: 20px;
+            justify-content: space-between;
+            display: flex;
+        }
+        #tc
+        {
+            height: 50px;
+            width: 200px;
+            justify-content: center;
+            background: linear-gradient(to top left , rgb(234, 65, 94) , purple, rgb(61, 43, 226), rgb(23, 231, 235), rgb(138, 239, 23));
+            color: black;
+            font-size: 30px;
+            border: 5px solid black;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #cc
+        {
+            height: 50px;
+            width: 200px;
+            justify-content: center;
+            color: black;
+            font-size: 30px ;
+            border: 5px solid black;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to top left , rgb(234, 65, 94) , purple, rgb(61, 43, 226), rgb(23, 231, 235), rgb(138, 239, 23));
+        }
+        #win
+        {
+            height: 75px;
+            width: 500px;
+            font-size: 50px;
+            margin-top: 70px;
+            border-radius: 20px;
+            border: 5px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        #score
+        {
+            display: flex;
+            height: 300px;
+            width: 500px;
+            justify-content: space-evenly;
+            font-size: 25px;
+            border: 5px solid black;
+            border-radius: 35px;
+            background: linear-gradient(to top left , rgb(234, 65, 94) , purple, rgb(61, 43, 226), rgb(23, 231, 235), rgb(138, 239, 23));
+            margin-top: 30px;
+            font-size: 50px;
+        }
+        #thim
+        {
+            background-color: black;
+            color: white;
+            height: 80px;
+            width: 300px;
+            margin-top: 100px;
+            font-size: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <header>
+        STONE , PAPER , SIZOR
+    </header>
+    <div id="boxs">
+        <div class="box" id="stone"><img src="stone.jpg"></div>
+        <div class="box" id="paper"><img src="paper.jpg"></div>
+        <div class="box" id="sizor"><img src="sizor.jpg"></div>
+    </div>
+    <div id="move">
+        <div>
+            <img  id="ym">
+        </div>
+        <div>
+            <img id="cm">
+        </div>
+    </div>
+    <div id="chal">
+        <div id="tc">
+            Your Move
+        </div>
+        <div id="cc">
+            Computer Move
+        </div>
+    </div>
+    <div id="win">
+        Start Game!!!
+    </div>
+    <div id="score">
+        <div>
+            <p>Your Score</p>
+            <p id="ys">0</p>
+        </div>
+        <div>
+            <p>Computer Score</p>
+            <p id="cs">0</p>
+        </div>
+    </div>
+    <div>
+        <button id="thim">
+            Change Theme
+        </button>
+    </div>
+    </center>
+    <script>
+
+        let stone = document.querySelector("#stone");
+        let paper = document.querySelector("#paper");
+        let sizor = document.querySelector("#sizor");
+        let you = document.querySelectorAll(".box");
+            
+        function game()
+        {
+            you.forEach((user) => {
+            user.addEventListener("click", () => {
+            let uc = user.getAttribute("id");
+            console.log("your choice is",uc);
+            let compt=Computer();
+            console.log("cmp chois is",compt);
+
+            if(uc==compt)
+            {
+                console.log("game is tye")
+                document.querySelector("#win").innerText = "Game is tie."
+                document.querySelector("#win").style.backgroundColor="gray";
+
+            }
+            
+            else
+                {if(uc=="stone")
+                    {
+                    if(compt=="paper")
+                        cw();
+                    else
+                        uw();
+                    }
+                else if(uc=="paper")
+                    {
+                        if(compt=="stone")
+                            uw();
+                        else
+                            cw();
+                    }
+                else
+                    {
+                        if(compt=="stone")
+                            cw();
+                        else
+                            uw();
+                    }
+                };
+   
+            });
+            });
+
+        };
+
+
+        // function Computer()
+        //     {
+        //         var chois = ["stone","paper","sizor"];
+        //         var c=Math.floor(Math.random()*3);
+        //         if (c==0)
+        //         document.querySelector("#cm").style.background="url('stone.jpg')";
+        //         else if (c==1)
+        //         document.querySelector("#cm").style.background="url('paper.jpg')";
+        //         else
+        //         document.querySelector("#cm").style.background="url('sizor.jpg')";
+        //         return chois[c];
+        //     }
+        
+        //game();
+            let cs=0;
+            let ys=0;
+            
+
+            
+            function cw()
+                {
+                    console.log("computer winner");
+                    document.querySelector("#win").style.backgroundColor="red";
+                    document.querySelector("#win").innerText = "You Are Loose ):";
+                    cs=cs+1;
+                    document.querySelector("#cs").innerText = cs;
+                };
+
+            function uw()
+                {
+                    console.log("user winner");
+                    document.querySelector("#win").style.backgroundColor="green";
+                    document.querySelector("#win").innerText = "You Are Winner (:";
+                    ys=ys+1;
+                     document.querySelector("#ys").innerText = ys;
+                };
+        
+        function yourm()
+        {
+            stone.addEventListener("click", () => {document.querySelector("#ym").style.background="url('stone.jpg')";});
+            paper.addEventListener("click", () => {document.querySelector("#ym").style.background="url('paper.jpg')";});
+            sizor.addEventListener("click", () => {document.querySelector("#ym").style.background="url('sizor.jpg')";});
+        };
+
+        function compm()
+        {
+            stone.addEventListener("click", () => {document.querySelector("#cm").style.background="url('stone.jpg')";});
+            paper.addEventListener("click", () => {document.querySelector("#cm").style.background="url('paper.jpg')";});
+            sizor.addEventListener("click", () => {document.querySelector("#cm").style.background="url('sizor.jpg')";});
+        };
+                
+
+        let vari;
+
+
+        // function game()
+        // {
+        //     if(vari=="pelo")
+        //     {
+        //         ym();
+        //         console.log("pelo");
+        //         vari="bijo";
+        //     }
+        //     else
+        //     {
+        //         cm();
+        //         console.log("bijo");
+        //         vari="pelo";
+        //     };
+        // };
+        
+        // game();
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let box = document.querySelectorAll(".box");
+
+let count=0;
+
+
+
+box.forEach((b) => {
+    b.addEventListener("click", () => { 
+    
+    let nam = b.getAttribute("id");
+
+        if(count%2==0)
+            {   
+                console.log(count%2);
+                console.log("button was clicked",nam,"mindo");
+                console.log("1st persone");
+                // stone.addEventListener("click", () => {document.querySelector("#ym").style.background="url('stone.jpg')";});
+                // paper.addEventListener("click", () => {document.querySelector("#ym").style.background="url('paper.jpg')";});
+                // sizor.addEventListener("click", () => {document.querySelector("#ym").style.background="url('sizor.jpg')";});
+                
+            }
+        else
+            {
+                console.log(count%2);
+                console.log("button was clicked",nam,"chokdi");
+                console.log("2nd player");
+                // stone.addEventListener("click", () => {document.querySelector("#cm").style.background="url('stone.jpg')";});
+                // paper.addEventListener("click", () => {document.querySelector("#cm").style.background="url('paper.jpg')";});
+                // sizor.addEventListener("click", () => {document.querySelector("#cm").style.background="url('sizor.jpg')";});
+                compm();
+            }
+
+    count=count+1;
+
+    
+    
+    });
+});
+
+
+
+
+
+
+        
+
+        let thim = document.querySelector("#thim");
+        let t="white";
+
+        thim.addEventListener("click", () => {chang();});
+        
+        function chang()
+        {
+            if(t=="white")
+            {
+            
+            document.querySelector("body").style.backgroundColor="black";
+            document.querySelector("header").style.borderColor="white";
+            document.querySelector("header").style.color="white";
+            document.querySelector("#ym").style.borderColor="white";
+            document.querySelector("#cm").style.borderColor="white";
+            document.querySelector("#tc").style.borderColor="white";
+            document.querySelector("#cc").style.borderColor="white";
+            document.querySelector("#tc").style.color="white";
+            document.querySelector("#cc").style.color="white";
+            document.querySelector("#score").style.borderColor="white";
+            document.querySelector("#score").style.color="white";
+            document.querySelector("#win").style.borderColor="white";
+            document.querySelector("#win").style.color="white";
+            document.querySelector("#thim").style.backgroundColor="white";
+            document.querySelector("#thim").style.color="black";
+            document.querySelector("#stone").style.borderColor="white";
+            document.querySelector("#paper").style.borderColor="white";
+            document.querySelector("#sizor").style.borderColor="white";
+            
+            t="black";
+            }
+
+
+            else
+            {
+            
+            document.querySelector("body").style.backgroundColor="white";
+            document.querySelector("header").style.borderColor="black";
+            document.querySelector("header").style.color="black";
+            document.querySelector("#ym").style.borderColor="black";
+            document.querySelector("#cm").style.borderColor="black";
+            document.querySelector("#tc").style.borderColor="black";
+            document.querySelector("#cc").style.borderColor="black";
+            document.querySelector("#tc").style.color="black";
+            document.querySelector("#cc").style.color="black";
+            document.querySelector("#score").style.borderColor="black";
+            document.querySelector("#score").style.color="black";
+            document.querySelector("#win").style.borderColor="black";
+            document.querySelector("#win").style.color="black";
+            document.querySelector("#thim").style.backgroundColor="black";
+            document.querySelector("#thim").style.color="white";
+            document.querySelector("#stone").style.borderColor="black";
+            document.querySelector("#paper").style.borderColor="black";
+            document.querySelector("#sizor").style.borderColor="black";
+            
+            t="white";
+            }
+        };
+
+
+
+            
+
+        // let bo=bijo();
+        // console.log(bo);
+            
+
+
+
+
+            
+
+        
+
+        
+        function bijo()
+        {
+            let byo = document.querySelectorAll(".box");
+            byo.forEach((sec) => 
+            {
+
+                sec.addEventListener("click", () => 
+                {  
+                    let sc = sec.getAttribute("id");
+                    console.log(sc);
+                    console.log("2nd player");
+                    stone.addEventListener("click", () => {document.querySelector("#cm").style.background="url('stone.jpg')";});
+                    paper.addEventListener("click", () => {document.querySelector("#cm").style.background="url('paper.jpg')";});
+                    sizor.addEventListener("click", () => {document.querySelector("#cm").style.background="url('sizor.jpg')";});
+                    return sc;
+                });
+            });
+            
+
+        };
+
+
+        
+    </script>
+</body>
+</html>

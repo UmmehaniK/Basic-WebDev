@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: white;
+        }
+
+        header {
+            height: 100px;
+            width: 500px;
+            font-size: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid black;
+            background: linear-gradient(to top left, rgb(234, 65, 94), purple, rgb(61, 43, 226), rgb(23, 231, 235), rgb(138, 239, 23));
+            color: black;
+            border-radius: 20px;
+            margin: 30px;
+        }
+
+        #win {
+            height: 75px;
+            width: 500px;
+            font-size: 50px;
+            margin-top: 70px;
+            border-radius: 20px;
+            border: 5px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        #score {
+            display: flex;
+            height: 300px;
+            width: 500px;
+            justify-content: space-evenly;
+            font-size: 25px;
+            border: 5px solid black;
+            border-radius: 35px;
+            background: linear-gradient(to top left, rgb(234, 65, 94), purple, rgb(61, 43, 226), rgb(23, 231, 235), rgb(138, 239, 23));
+            margin-top: 30px;
+            font-size: 50px;
+        }
+
+        #thim {
+            background-color: black;
+            color: white;
+            height: 80px;
+            width: 300px;
+            margin-top: 100px;
+            font-size: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+        }
+
+        #container {
+            height: 300px;
+            width: 350px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            height: 100px;
+            width: 100px;
+            font-size: 50px;
+            border: 2px solid white;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+        }
+
+        #re {
+            height: 75px;
+            width: 300px;
+            border: 5px solid black;
+            font-size: 50px;
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: linear-gradient(to top left, rgb(234, 65, 94), purple, rgb(61, 43, 226), rgb(23, 231, 235), rgb(138, 239, 23));
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <header>
+            Tic-Toc-Toe
+        </header>
+
+        <div id="container">
+            <button class="box" id="b1"></button>
+            <button class="box" id="b2"></button>
+            <button class="box" id="b3"></button>
+            <button class="box" id="b4"></button>
+            <button class="box" id="b5"></button>
+            <button class="box" id="b6"></button>
+            <button class="box" id="b7"></button>
+            <button class="box" id="b8"></button>
+            <button class="box" id="b9"></button>
+        </div>
+
+        <div id="win">
+            Start Game!!!
+        </div>
+        <div id="re">
+            Restart
+        </div>
+        <div id="score">
+            <div>
+                <p id="p1">Player 1</p>
+                <p id="ys">0</p>
+            </div>
+            <div>
+                <p id="p2">Player 2</p>
+                <p id="cs">0</p>
+            </div>
+        </div>
+        <div>
+            <button id="thim">
+                Change Theme
+            </button>
+        </div>
+    </center>
+    <script>
+
+        let p1 = prompt("Enter name of Player 1");
+        if (p1 != "") {
+            document.querySelector("#p1").innerText = p1;
+        }
+        let p2 = prompt("Enter Name of Player 2");
+        if (p2 != "") {
+            document.querySelector("#p2").innerText = p2;
+        }
+
+        let count = 0;
+        let boxs = document.querySelectorAll(".box");
+        boxs.forEach(box => {
+            let boxval = "khali";
+            box.addEventListener("click", () => { fun(box, boxval); });
+        });
+
+        let zero = true;
+        function fun(box, boxval) {
+            count = count + 1;
+            if (count == 9) {
+                document.querySelector("#win").innerText = "Draw Game...";
+                document.querySelector("#win").style.backgroundColor = "gray";
+            }
+            let win = box.getAttribute("id");
+            console.log(win);
+            console.log(boxval);
+            if (zero) {
+                box.innerText = "O";
+                zero = false;
+                boxval = "mindo";
+            }
+            else {
+                box.innerText = "X";
+                zero = true;
+                boxval = "chokdi";
+            }
+            box.disabled = true;
+            console.log(boxval);
+            let b1 = document.querySelector("#b1").innerText;
+            let b2 = document.querySelector("#b2").innerText;
+            let b3 = document.querySelector("#b3").innerText;
+            let b4 = document.querySelector("#b4").innerText;
+            let b5 = document.querySelector("#b5").innerText;
+            let b6 = document.querySelector("#b6").innerText;
+            let b7 = document.querySelector("#b7").innerText;
+            let b8 = document.querySelector("#b8").innerText;
+            let b9 = document.querySelector("#b9").innerText;
+
+            if (b1 != "" && b2 != "" && b3 != "") {
+                if (b1 == b2 && b2 == b3) {
+                    if (b1 == "O") {
+                        cw();
+                    }
+                    else {
+                        uw();
+                    }
+                }
+            }
+            if (b4 != "" && b5 != "" && b6 != "") {
+                if (b4 == b5 && b5 == b6) {
+                    if (b4 == "O") {
+                        cw();
+                    }
+                    else {
+                        uw();
+                    }
+                }
+            }
+            if (b7 != "" && b8 != "" && b9 != "") {
+                if (b7 == b8 && b8 == b9) {
+                    if (b7 == "O") {
+                        cw();
+                    }
+                    else {
+                        uw();
+                    }
+                }
+            }
+            if (b1 != "" && b4 != "" && b7 != "") {
+                if (b1 == b4 && b4 == b7) {
+                    if (b1 == "O") {
+                        cw();
+                    }
+                    else {
+                        uw();
+                    }
+                }
+            }
+            if (b2 != "" && b5 != "" && b8 != "") {
+                if (b2 == b5 && b5 == b8) {
+                    if (b2 == "O") {
+                        cw();
+                    }
+                    else {
+                        uw();
+                    }
+                }
+            }
+            if (b3 != "" && b6 != "" && b9 != "") {
+                if (b3 == b6 && b6 == b9) {
+                    if (b3 == "O") {
+                        cw();
+                    }
+                    else {
+                        uw();
+                    }
+                }
+            }
+            if (b1 != "" && b5 != "" && b9 != "") {
+                if (b1 == b5 && b5 == b9) {
+                    if (b1 == "O") {
+                        cw();
+                    }
+                    else {
+                        uw();
+                    }
+                }
+            }
+            if (b3 != "" && b5 != "" && b7 != "") {
+                if (b3 == b5 && b5 == b7) {
+                    if (b3 == "O") {
+                        cw();
+                    }
+                    else {
+                        uw();
+                    }
+                }
+            }
+        }
+
+        let cs = 0;
+        let ys = 0;
+        function cw() {
+            boxs.forEach(box => {
+                box.disabled = true;
+            });
+            document.querySelector("#win").style.backgroundColor = "red";
+            if (p1 != "") {
+                document.querySelector("#win").innerText = p2 + " is Winner ):";
+            }
+            else {
+                document.querySelector("#win").innerText = "Player 2 is Winner ):";
+            }
+            cs = cs + 1;
+            document.querySelector("#ys").innerText = ys;
+            document.querySelector("#cs").innerText = cs;
+            boxs.forEach(box => {
+                box.disabled = true;
+            });
+        };
+        function uw() {
+            document.querySelector("#win").style.backgroundColor = "green";
+            if (p2 != "") {
+                document.querySelector("#win").innerText = p1 + " is Winner ):";
+            }
+            else {
+                document.querySelector("#win").innerText = "Player 1 is Winner ):";
+            }
+            ys = ys + 1;
+            document.querySelector("#ys").innerText = ys;
+            document.querySelector("#cs").innerText = cs;
+            boxs.forEach(box => {
+                box.disabled = true;
+            });
+        };
+
+        let re = document.querySelector("#re");
+        re.addEventListener("click", () => { res(); });
+        function res() {
+            boxs.forEach(box => {
+                box.disabled = false;
+                box.innerText = "";
+                document.querySelector("#win").style.borderColor = "black";
+                document.querySelector("#win").style.color = "black";
+                document.querySelector("#win").style.backgroundColor = "white";
+                document.querySelector("#win").innerText = "Start Game!!!";
+            });
+        }
+
+        let thim = document.querySelector("#thim");
+        let t = "white";
+
+        thim.addEventListener("click", () => { chang(); });
+
+        function chang() {
+            if (t == "white") {
+
+                document.querySelector("body").style.backgroundColor = "black";
+                document.querySelector("header").style.borderColor = "white";
+                document.querySelector("header").style.color = "white";
+                document.querySelector("#score").style.borderColor = "white";
+                document.querySelector("#score").style.color = "white";
+                document.querySelector("#win").style.borderColor = "white";
+                document.querySelector("#win").style.color = "white";
+                document.querySelector("#thim").style.backgroundColor = "white";
+                document.querySelector("#thim").style.color = "black";
+                // document.querySelectorAll(".box").style.borderColor = "black";
+                // document.querySelectorAll(".box").style.backgroundColor = "white";
+                // document.querySelectorAll(".box").style.color = "black";
+                document.querySelector("#re").style.borderColor = "white";
+                document.querySelector("#re").style.color = "white";
+                let boxs = document.querySelectorAll(".box");
+                boxs.forEach(box => {
+                    box.style.borderColor = "black";
+                    box.style.backgroundColor = "white";
+                    box.style.color = "black";
+                });
+
+                t = "black";
+            }
+            else {
+
+                document.querySelector("body").style.backgroundColor = "white";
+                document.querySelector("header").style.borderColor = "black";
+                document.querySelector("header").style.color = "black";
+                document.querySelector("#score").style.borderColor = "black";
+                document.querySelector("#score").style.color = "black";
+                document.querySelector("#win").style.borderColor = "black";
+                document.querySelector("#win").style.color = "black";
+                document.querySelector("#thim").style.backgroundColor = "black";
+                document.querySelector("#thim").style.color = "white";
+                // document.querySelectorAll(".box").style.borderColor = "white";
+                // document.querySelectorAll(".box").style.backgroundColor = "black";
+                // document.querySelectorAll(".box").style.color = "white";
+                document.querySelector("#re").style.borderColor = "black";
+                document.querySelector("#re").style.color = "black";
+
+                boxs.forEach(box => {
+                    box.style.borderColor = "white";
+                    box.style.backgroundColor = "black";
+                    box.style.color = "white";
+                });
+
+                t = "white";
+            }
+        };
+    </script>
+</body>
+
+</html>

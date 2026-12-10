@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        #main
+        {
+            height: 700px;
+            width: 500px;
+        }
+        #screen
+        {
+            height: 200px;
+            width: 100%;
+            font-size: 40px;      
+        }
+        #input
+        {
+            width: 100%;
+            height: 100px;
+            border-top: 2px solid black;
+            border-right: 2px solid black;
+            border-left: 2px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #output
+        {
+            width: 100%;
+            height: 100px;
+            border-top: 2px solid black;
+            border-right: 2px solid black;
+            border-left: 2px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #btns
+        {
+            height: 500px;
+            width: 100%;
+            border: 2px solid black;
+        }
+        .line
+        {
+            width: 500px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .khanu
+        {
+            width: 100px; 
+            height: 100px;
+            font-size: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn
+        {
+            height: 100%;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            background-color:beige;
+            border: 2px solid black;
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main">
+        <div id="screen">
+            <div id="input">
+                
+            </div>
+            <div id="output">
+                
+            </div>
+        </div>
+        <div id="btns">
+            
+            <div class="line">
+                <div class="khanu"></div>
+                <div class="khanu"></div>
+                <div class="khanu"></div>
+                <div class="khanu"><button class="btn" onclick="fac();">AC</button></div>
+                <div class="khanu"><button class="btn" onclick="fon();" id="on">ON</button></div>
+            </div>
+            <div class="line">
+                <div></div>
+            </div>
+            <div class="line">
+                <div class="khanu"><button class="btn" onclick="fp();">+</button></div>
+                <div class="khanu"><button class="btn" onclick="fmi();">-</button></div>
+                <div class="khanu"><button class="btn" onclick="f1();">1</button></div>
+                <div class="khanu"><button class="btn" onclick="f2();">2</button></div>
+                <div class="khanu"><button class="btn" onclick="f3();">3</button></div>
+            </div>
+            <div class="line">
+                <div class="khanu"><button class="btn" onclick="fmu();">*</button></div>
+                <div class="khanu"><button class="btn" onclick="fd();">/</button></div>
+                <div class="khanu"><button class="btn" onclick="f4();">4</button></div>
+                <div class="khanu"><button class="btn" onclick="f5();">5</button></div>
+                <div class="khanu"><button class="btn" onclick="f6();">6</button></div>
+            </div>
+            <div class="line">
+                <div class="khanu"><button class="btn" onclick="fa();">=</button></div>
+                <div class="khanu"><button class="btn" onclick="f0();">0</button></div>
+                <div class="khanu"><button class="btn" onclick="f7();">7</button></div>
+                <div class="khanu"><button class="btn" onclick="f8();">8</button></div>
+                <div class="khanu"><button class="btn" onclick="f9();">9</button></div>
+            </div>
+                
+        </div>
+    </div>
+    
+    
+    <script>
+
+        let cnt=0;
+        let on=document.querySelector("#on");
+        let inp=document.querySelector("#input");
+        let ou=document.querySelector("#output");
+        let akdo=0;
+        let ak="";
+        
+        let box=document.querySelectorAll(".btn");
+        function fon()
+        {
+            if(cnt%2==0)
+                {
+                    on.innerText="OFF"
+                    inp.innerText="00"
+                    ou.innerText="Ans"
+                    akdo=0
+                }
+            else
+                {
+                    on.innerText="ON"
+                    inp.innerText=""
+                    ou.innerText=""
+                }
+            cnt=cnt+1;
+        }
+
+        function fac()
+        {
+            if(cnt%2==1)
+                {
+                    inp.innerText="00"
+                    ou.innerText="Ans"
+                    akdo=0
+                } 
+        }
+
+
+        function f1()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+1;
+                    inp.innerText=akdo;
+                }
+        }
+
+        function f2()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+2;
+                    inp.innerText=akdo;
+                }
+        }
+
+        function f3()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+3;
+                    inp.innerText=akdo;
+                }
+        }
+
+        function f4()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+4;
+                    inp.innerText=akdo;
+                }
+        }
+
+        function f5()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+5;
+                    inp.innerText=akdo;
+                }
+        }
+
+        function f6()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+6;
+                    inp.innerText=akdo;
+                }
+        }
+
+        function f7()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+7;
+                    inp.innerText=akdo;
+                }
+        }
+
+        function f8()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+8;
+                    ak=ak+'8'
+                    inp.innerText=ak;
+                }
+        }
+
+        function f9()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+9;
+                    inp.innerText=ak;
+                }
+        }
+
+        function f0()
+        {
+            if(cnt%2==1)
+                {
+                    akdo=(akdo*10)+0;
+                    inp.innerText=ak;
+                }
+        }
+        
+        function fp()
+        {
+            ak=""
+            ak=akdo+"+"+ak
+            inp.innerText=ak;
+        }
+
+
+    </script>
+
+</body>
+</html>
